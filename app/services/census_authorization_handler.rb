@@ -29,7 +29,7 @@ class CensusAuthorizationHandler < Decidim::AuthorizationHandler
 
   def unique_id
     Digest::MD5.hexdigest(
-      "#{document_number}-#{Rails.application.secrets.secret_key_base}"
+      "#{document_number}-#{Rails.application.secret_key_base}"
     )
   end
 
@@ -76,9 +76,9 @@ class CensusAuthorizationHandler < Decidim::AuthorizationHandler
 
     return @response if defined?(@response)
 
-    response ||= Faraday.get Rails.application.secrets.census_url do |request|
+    response ||= Faraday.get ENV.fetch("CENSUS_URL") do |request|
       request.options.timeout = 10
-      request.params["auth_token"] = Rails.application.secrets.census_auth_token
+      request.params["auth_token"] = ENV.fetch("CENSUS_AUTH_TOKEN", nil)
       request.params["document_type"] = sanitized_document_type
       request.params["document_number"] = document_number
       request.params["postal_code"] = postal_code

@@ -23,7 +23,7 @@ class InnovaTelecomSmsGateway
   def response
     return @response if defined?(@response)
 
-    connection = Faraday.new(Rails.application.secrets.sms.fetch(:service_url))
+    connection = Faraday.new(ENV.fetch("SMS_SERVICE_URL"))
     response = connection.post do |request|
       request.headers["SOAPAction"] = ""
       request.headers["Content-Type"] = "text/xml"
@@ -51,9 +51,9 @@ class InnovaTelecomSmsGateway
           <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:env="http://envios.rbs.innovatelecom.org">
            <soapenv:Body>
               <env:enviosms2>
-                 <env:sCodigoCuenta>#{Rails.application.secrets.sms.fetch(:username)}</env:sCodigoCuenta>
-                 <env:sClaveCuenta>#{Rails.application.secrets.sms.fetch(:password)}</env:sClaveCuenta>
-                 <env:sCodigoCanal>#{Rails.application.secrets.sms.fetch(:service_id)}</env:sCodigoCanal>
+                 <env:sCodigoCuenta>#{ENV.fetch("SMS_USERNAME")}</env:sCodigoCuenta>
+                 <env:sClaveCuenta>#{ENV.fetch("SMS_PASSWORD")}</env:sClaveCuenta>
+                 <env:sCodigoCanal>#{ENV.fetch("SMS_SERVICE_ID")}</env:sCodigoCanal>
                  <env:sNumeroDestino>#{mobile_phone_number}</env:sNumeroDestino>
                  <env:sContenido>#{text}</env:sContenido>
                  <env:iPermanencia>10000</env:iPermanencia>
