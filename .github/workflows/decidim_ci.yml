@@ -9,7 +9,6 @@ on:
 
 env:
   RUBY_VERSION: 3.3.4
-  NODE_VERSION: 18.17.1
 
 jobs:
   tests:
@@ -61,7 +60,7 @@ jobs:
           chrome-version: 119.0.6045.105
       - uses: actions/setup-node@v4
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version-file: ".node-version"
           cache: 'npm'
       - run: npm install
       - run: bundle exec rake db:test:prepare
