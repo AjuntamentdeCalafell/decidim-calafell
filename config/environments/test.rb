@@ -5,6 +5,10 @@
 # your test database is "scratch space" for the test suite and is wiped
 # and recreated between test runs. Don't rely on the data there!
 
+# Values previously defined in config/secrets.yml for the test environment
+ENV["CENSUS_URL"] ||= "http://example.net/census/url"
+ENV["CENSUS_AUTH_TOKEN"] ||= "secret"
+
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
 

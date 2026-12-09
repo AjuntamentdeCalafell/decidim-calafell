@@ -27,7 +27,7 @@ Gem::Specification.new do |s|
   s.add_dependency "decidim-admin", DECIDIM_VERSION
   s.add_dependency "decidim-core", DECIDIM_VERSION
   s.add_dependency "decidim-verifications", DECIDIM_VERSION
-  s.add_dependency "phonelib", ">= 0.8.3"
+  s.add_dependency "phonelib", ">= 0.8.3", "< 0.11"
   s.add_dependency "rails", ">= 7.0.8"
 
   s.metadata["rubygems_mfa_required"] = "true"

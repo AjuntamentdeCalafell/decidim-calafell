@@ -21,7 +21,7 @@ class SmsDirectHandler < Decidim::AuthorizationHandler
     return unless organization
 
     Digest::MD5.hexdigest(
-      "#{organization.id}-#{mobile_phone_number}-#{Rails.application.secrets.secret_key_base}"
+      "#{organization.id}-#{mobile_phone_number}-#{Rails.application.secret_key_base}"
     )
   end
 
