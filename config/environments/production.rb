@@ -37,8 +37,8 @@ Rails.application.configure do
   # config.action_dispatch.x_sendfile_header = "X-Sendfile" # for Apache
   # config.action_dispatch.x_sendfile_header = "X-Accel-Redirect" # for NGINX
 
-  # Store uploaded files on the local file system (see config/storage.yml for options).
-  config.active_storage.service = Decidim::Env.new("STORAGE_PROVIDER", "local").to_s
+  # Store uploaded files on S3 (see config/storage.yml for options).
+  config.active_storage.service = :s3 # rubocop:disable Naming/VariableNumber
 
   # Mount Action Cable outside main process or domain.
   # config.action_cable.mount_path = nil
@@ -64,13 +64,13 @@ Rails.application.configure do
   # Prepend all log lines with the following tags.
   config.log_tags = [:request_id]
   config.action_mailer.smtp_settings = {
-    address: Decidim::Env.new("SMTP_ADDRESS").to_s,
-    port: Decidim::Env.new("SMTP_PORT", 587).to_i,
-    authentication: Decidim::Env.new("SMTP_AUTHENTICATION", "plain").to_s,
-    user_name: Decidim::Env.new("SMTP_USERNAME").to_s,
-    password: Decidim::Env.new("SMTP_PASSWORD").to_s,
-    domain: Decidim::Env.new("SMTP_DOMAIN").to_s,
-    enable_starttls_auto: Decidim::Env.new("SMTP_STARTTLS_AUTO").to_boolean_string,
+    address: ENV.fetch("MAILER_SMTP_ADDRESS", "smtp.sendgrid.net"),
+    port: ENV.fetch("MAILER_SMTP_PORT", "587").to_i,
+    authentication: "plain",
+    user_name: ENV.fetch("MAILER_SMTP_USER_NAME") { ENV.fetch("SENDGRID_USERNAME", nil) },
+    password: ENV.fetch("MAILER_SMTP_PASSWORD") { ENV.fetch("SENDGRID_PASSWORD", nil) },
+    domain: ENV.fetch("MAILER_SMTP_DOMAIN", nil),
+    enable_starttls_auto: true,
     openssl_verify_mode: "none"
   }
 
@@ -83,7 +83,7 @@ Rails.application.configure do
   # config.cache_store = :mem_cache_store
 
   # Use a real queuing backend for Active Job (and separate queues per environment).
-  config.active_job.queue_adapter = ENV["QUEUE_ADAPTER"] if ENV["QUEUE_ADAPTER"].present?
+  config.active_job.queue_adapter = :delayed_job
   # config.active_job.queue_name_prefix = "decidim_development_app_production"
 
   # Disable caching for Action Mailer templates even if Action Controller
