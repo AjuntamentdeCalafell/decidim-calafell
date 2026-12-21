@@ -7,10 +7,14 @@ DECIDIM_VERSION = { git: "https://github.com/CodiTramuntana/decidim.git", branch
 
 gem "decidim", DECIDIM_VERSION
 gem "decidim-cdtb", "~> 0.6.0"
+gem "decidim-collaborative_texts", DECIDIM_VERSION
 gem "decidim-decidim_awesome", "~> 0.14.5"
+gem "decidim-demographics", DECIDIM_VERSION
+gem "decidim-elections", DECIDIM_VERSION
 gem "decidim-file_authorization_handler", "~> 0.31.6.3"
 gem "decidim-idcat_mobil"
 gem "decidim-initiatives", DECIDIM_VERSION
+gem "decidim-templates", DECIDIM_VERSION
 gem "decidim-term_customizer", git: "https://github.com/mainio/decidim-module-term_customizer.git", branch: "release/0.31-stable"
 gem "decidim-verifications-sms_direct", path: "."
 
