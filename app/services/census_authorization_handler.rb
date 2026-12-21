@@ -76,7 +76,7 @@ class CensusAuthorizationHandler < Decidim::AuthorizationHandler
 
     return @response if defined?(@response)
 
-    response ||= Faraday.get ENV.fetch("CENSUS_URL") do |request|
+    response ||= Faraday.get ENV.fetch("CENSUS_URL", nil) do |request|
       request.options.timeout = 10
       request.params["auth_token"] = ENV.fetch("CENSUS_AUTH_TOKEN", nil)
       request.params["document_type"] = sanitized_document_type
