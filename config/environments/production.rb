@@ -74,13 +74,29 @@ Rails.application.configure do
     openssl_verify_mode: "none"
   }
 
+  # Disable SendGrid click and open tracking.
+  if ENV["SENDGRID_USERNAME"].present?
+    config.action_mailer.default_options = {
+      "X-SMTPAPI" => {
+        filters: {
+          clicktrack: { settings: { enable: 0 } },
+          opentrack: { settings: { enable: 0 } }
+        }
+      }.to_json
+    }
+  end
+
   # "info" includes generic and useful information about system operation, but avoids logging too much
   # information to avoid inadvertent exposure of personally identifiable information (PII). If you
   # want to log everything, set the level to "debug".
   config.log_level = ENV.fetch("RAILS_LOG_LEVEL", "info")
 
   # Use a different cache store in production.
-  # config.cache_store = :mem_cache_store
+  if ENV["MEMCACHEDCLOUD_SERVERS"].present?
+    config.cache_store = :mem_cache_store, ENV["MEMCACHEDCLOUD_SERVERS"].split(","), {
+      username: ENV.fetch("MEMCACHEDCLOUD_USERNAME", nil), password: ENV.fetch("MEMCACHEDCLOUD_PASSWORD", nil)
+    }
+  end
 
   # Use a real queuing backend for Active Job (and separate queues per environment).
   config.active_job.queue_adapter = :delayed_job
