@@ -5,8 +5,12 @@
 # verified with the authorization handler of the initiative type, and the document
 # number they enter must be the one they were verified with.
 #
-# The census itself is not queried again when signing.
+# The rest of the personal data is stored with the vote, but not checked against
+# the census.
 class CensusSignatureHandler < Decidim::Initiatives::LegacySignatureHandler
+  # Not inherited. Needed to use the translated labels and errors of the signature form.
+  mimic :initiatives_vote
+
   validate :document_number_authorized
 
   # Keeps the digest used before Decidim 0.31, so documents that had already

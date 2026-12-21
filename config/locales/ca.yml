@@ -103,8 +103,8 @@ ca:
     initiatives:
       signatures:
         workflows:
-          census_authorization_handler:
-            name: El padró
+          file_authorization_handler:
+            name: Fitxer del padró
     menu:
       assemblies: Consells Participatius
     sms:

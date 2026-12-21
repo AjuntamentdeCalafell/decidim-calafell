@@ -103,8 +103,8 @@ es:
     initiatives:
       signatures:
         workflows:
-          census_authorization_handler:
-            name: El padrón
+          file_authorization_handler:
+            name: Fichero del padrón
     menu:
       assemblies: Consejos Participativos
     sms:
