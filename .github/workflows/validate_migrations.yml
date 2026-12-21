@@ -65,5 +65,9 @@ jobs:
           retry_on: error
           command: bundle install --jobs 4 --retry 3
 
+      - name: Install libvips
+        shell: "bash"
+        run: sudo apt-get update && sudo apt-get install -y libvips libvips-tools
+
       - name: Run specs
         run: bin/rails cdtb:upgrades:validate_migrations
