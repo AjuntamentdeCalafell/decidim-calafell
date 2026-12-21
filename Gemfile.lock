@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/CodiTramuntana/decidim.git
-  revision: 7d08044c9928656d92977aa4513d303dc4c51cf3
+  revision: ca15b4454da1e3da95a35768943711956ef59865
   branch: release/0.31-stable
   specs:
     decidim (0.31.9)
@@ -80,7 +80,6 @@ GIT
       kaminari (~> 1.2, >= 1.2.1)
       loofah (~> 2.19, >= 2.19.1)
       mime-types (>= 1.16, < 4.0)
-      mini_magick (~> 4.9)
       net-smtp (~> 0.5.0)
       nokogiri (~> 1.16, >= 1.16.2)
       omniauth (~> 2.0)
@@ -102,6 +101,7 @@ GIT
       redis (~> 4.1)
       request_store (~> 1.7.0)
       rqrcode (~> 2.2.0)
+      ruby-vips (~> 2.2)
       rubyXL (~> 3.4)
       rubyzip (~> 2.0)
       shakapacker (~> 8.3.0)

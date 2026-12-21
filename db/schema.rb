@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_21_070224) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_21_115245) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "ltree"
   enable_extension "pg_trgm"
@@ -595,6 +595,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_21_070224) do
     t.integer "status", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "render_format"
     t.index ["decidim_author_type", "decidim_author_id"], name: "index_collaborative_texts_suggestions_on_author"
     t.index ["document_version_id"], name: "index_collaborative_texts_suggestions_on_version_id"
   end
