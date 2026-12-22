@@ -27,6 +27,10 @@ Gem::Specification.new do |s|
   s.add_dependency "decidim-admin", DECIDIM_VERSION
   s.add_dependency "decidim-core", DECIDIM_VERSION
   s.add_dependency "decidim-verifications", DECIDIM_VERSION
+  # phonelib 0.11 calls I18n.backend.store_translations when it is required.
+  # decidim-term_customizer wraps the backend in an I18n::Backend::Chain whose
+  # first backend does not implement it, so loading SmsDirectHandler raises
+  # NotImplementedError.
   s.add_dependency "phonelib", ">= 0.8.3", "< 0.11"
   s.add_dependency "rails", ">= 7.0.8"
 
