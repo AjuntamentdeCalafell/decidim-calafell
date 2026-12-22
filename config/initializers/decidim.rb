@@ -96,7 +96,7 @@ Decidim.configure do |config|
     client_secret: ENV.fetch("OMNIAUTH_GOOGLE_CLIENT_SECRET", nil)
   )
   # Registered by decidim-idcat_mobil, which already reads its credentials from ENV.
-  config.omniauth_providers[:idcat_mobil][:enabled] = !Rails.env.local?
+  config.omniauth_providers[:idcat_mobil][:enabled] = !Rails.env.local? && ENV.fetch("IDCAT_MOBIL_CLIENT_ID", nil).present?
 
   config.sms_gateway_service = "ParlemSmsGateway"
 
