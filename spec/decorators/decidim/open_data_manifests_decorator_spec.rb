@@ -13,7 +13,7 @@ describe Decidim::OpenDataManifestsDecorator do
     end
 
     it "keeps the rest of core manifests" do
-      expect(included_names).to include(:moderated_users, :moderations, :users, :user_groups, :taxonomies)
+      expect(included_names).to include(:moderated_users, :moderations, :users, :taxonomies)
     end
   end
 

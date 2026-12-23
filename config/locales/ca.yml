@@ -100,6 +100,11 @@ ca:
             see_all_assemblies: Veure tots els consells participatius
       statistics:
         assemblies_count: Consells Participatius
+    initiatives:
+      signatures:
+        workflows:
+          file_authorization_handler:
+            name: Fitxer del padró
     menu:
       assemblies: Consells Participatius
     sms:

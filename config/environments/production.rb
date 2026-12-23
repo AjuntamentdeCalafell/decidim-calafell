@@ -16,11 +16,6 @@ Rails.application.configure do
   config.consider_all_requests_local = false
   config.action_controller.perform_caching = true
 
-  # Attempt to read encrypted secrets from `config/secrets.yml.enc`.
-  # Requires an encryption key in `ENV["RAILS_MASTER_KEY"]` or
-  # `config/secrets.yml.key`.
-  config.read_encrypted_secrets = true
-
   config.secret_key_base = ENV.fetch("SECRET_KEY_BASE", nil)
 
   # Ensures that a master key has been made available in either ENV["RAILS_MASTER_KEY"]
@@ -84,17 +79,17 @@ Rails.application.configure do
   # Use default logging formatter so that PID and timestamp are not suppressed.
   config.log_formatter = Logger::Formatter.new
   config.action_mailer.smtp_settings = {
-    address: Rails.application.secrets.smtp_address,
-    port: Rails.application.secrets.smtp_port,
-    authentication: Rails.application.secrets.smtp_authentication,
-    user_name: Rails.application.secrets.smtp_username,
-    password: Rails.application.secrets.smtp_password,
-    domain: Rails.application.secrets.smtp_domain,
-    enable_starttls_auto: Rails.application.secrets.smtp_starttls_auto,
+    address: ENV.fetch("MAILER_SMTP_ADDRESS", "smtp.sendgrid.net"),
+    port: ENV.fetch("MAILER_SMTP_PORT", "587").to_i,
+    authentication: "plain",
+    user_name: ENV.fetch("MAILER_SMTP_USER_NAME") { ENV.fetch("SENDGRID_USERNAME", nil) },
+    password: ENV.fetch("MAILER_SMTP_PASSWORD") { ENV.fetch("SENDGRID_PASSWORD", nil) },
+    domain: ENV.fetch("MAILER_SMTP_DOMAIN", nil),
+    enable_starttls_auto: true,
     openssl_verify_mode: "none"
   }
 
-  if Rails.application.secrets.sendgrid
+  if ENV["SENDGRID_USERNAME"].present?
     config.action_mailer.default_options = {
       "X-SMTPAPI" => {
         filters: {

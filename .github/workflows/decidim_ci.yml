@@ -9,12 +9,11 @@ on:
 
 env:
   RUBY_VERSION: 3.3.4
-  NODE_VERSION: 18.17.1
 
 jobs:
   tests:
     name: Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     services:
       postgres:
         image: postgres:11
@@ -53,15 +52,15 @@ jobs:
       - name: Remove Chrome
         shell: "bash"
         run: sudo apt remove google-chrome-stable
-      - name: Install ImageMagick
+      - name: Install libvips
         shell: "bash"
-        run: sudo apt install imagemagick
+        run: sudo apt-get update && sudo apt-get install -y libvips libvips-tools
       - uses: browser-actions/setup-chrome@v1
         with:
           chrome-version: 119.0.6045.105
       - uses: actions/setup-node@v4
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version-file: ".node-version"
           cache: 'npm'
       - run: npm install
       - run: bundle exec rake db:test:prepare

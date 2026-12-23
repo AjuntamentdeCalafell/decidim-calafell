@@ -2,9 +2,12 @@
 
 require Rails.root.join("app/services/parlem_sms_gateway")
 
+# Decidim 0.31 reads its settings from ENV when the gem is required, before Figjam
+# loads config/application.yml, so the ones that used to come from
+# config/secrets.yml are set here.
 Decidim.configure do |config|
-  config.application_name = Rails.application.secrets.decidim[:application_name]
-  config.mailer_sender = Rails.application.secrets.decidim[:mailer_sender]
+  config.application_name = Decidim::Env.new("DECIDIM_APPLICATION_NAME", "Decidim Calafell").to_s
+  config.mailer_sender = Decidim::Env.new("DECIDIM_MAILER_SENDER", "pciutadana@calafell.org").to_s
 
   # Sets the list of available locales for the whole application.
   #
@@ -18,7 +21,7 @@ Decidim.configure do |config|
   # Sets the default locale for new organizations. When creating a new
   # organization from the System area, system admins will be able to overwrite
   # this value for that specific organization.
-  config.default_locale = Rails.application.secrets.decidim[:default_locale].presence || :ca
+  config.default_locale = Decidim::Env.new("DECIDIM_DEFAULT_LOCALE", "ca").to_s
 
   # Custom HTML Header snippets
   #
@@ -33,15 +36,16 @@ Decidim.configure do |config|
   # that an organization's administrator injects malicious scripts to spy on or
   # take over user accounts.
   #
-  config.enable_html_header_snippets = Rails.application.secrets.decidim[:enable_html_header_snippets].present?
+  config.enable_html_header_snippets = Decidim::Env.new("DECIDIM_ENABLE_HTML_HEADER_SNIPPETS").present?
 
   # Allow organizations admins to track newsletter links.
-  config.track_newsletter_links = Rails.application.secrets.decidim[:track_newsletter_links].present? unless Rails.application.secrets.decidim[:track_newsletter_links] == "auto"
+  track_newsletter_links = Decidim::Env.new("DECIDIM_TRACK_NEWSLETTER_LINKS", "auto").default_or_present_if_exists
+  config.track_newsletter_links = track_newsletter_links unless track_newsletter_links == "auto"
 
   # Map and Geocoder configuration
   config.maps = {
     provider: :here,
-    api_key: Rails.application.secrets.maps[:api_key],
+    api_key: Rails.env.local? ? "fakekey" : ENV.fetch("HERE_API_KEY", nil),
     static: { url: "https://image.maps.hereapi.com/mia/v3/base/mc/overlay" }
   }
 
@@ -51,15 +55,16 @@ Decidim.configure do |config|
   }
 
   # Workaround to enable SVG assets cors
-  # config.cors_enabled = Rails.application.secrets.decidim[:cors_enabled].present?
+  # Disabled explicitly, as Decidim 0.31 would enable it with DECIDIM_CORS_ENABLED.
+  config.cors_enabled = false
 
   # Max requests in a time period to prevent DoS attacks. Only applied on production.
-  config.throttling_max_requests = Rails.application.secrets.decidim[:throttling_max_requests].to_i
+  config.throttling_max_requests = Decidim::Env.new("DECIDIM_THROTTLING_MAX_REQUESTS", "100").to_i
 
   # Time window in which the throttling is applied.
-  config.throttling_period = Rails.application.secrets.decidim[:throttling_period].to_i.minutes
+  config.throttling_period = Decidim::Env.new("DECIDIM_THROTTLING_PERIOD", "1").to_i.minutes
 
-  config.follow_http_x_forwarded_host = Rails.application.secrets.decidim[:follow_http_x_forwarded_host].present?
+  config.follow_http_x_forwarded_host = Decidim::Env.new("DECIDIM_FOLLOW_HTTP_X_FORWARDED_HOST").present?
 
   # Custom resource reference generator method
   # config.resource_reference_generator = lambda do |resource, feature|
@@ -72,6 +77,26 @@ Decidim.configure do |config|
 
   # The number of reports which an object can receive before hiding it
   # config.max_reports_before_hiding = 3
+
+  # Providers are enabled even without credentials in ENV, as each organization
+  # can set its own from the system panel.
+  config.omniauth_providers[:facebook].merge!(
+    enabled: !Rails.env.development?,
+    app_id: ENV.fetch("OMNIAUTH_FACEBOOK_APP_ID", nil),
+    app_secret: ENV.fetch("OMNIAUTH_FACEBOOK_APP_SECRET", nil)
+  )
+  config.omniauth_providers[:twitter].merge!(
+    enabled: Rails.env.test?,
+    api_key: ENV.fetch("OMNIAUTH_TWITTER_API_KEY", nil),
+    api_secret: ENV.fetch("OMNIAUTH_TWITTER_API_SECRET", nil)
+  )
+  config.omniauth_providers[:google_oauth2].merge!( # rubocop:disable Naming/VariableNumber
+    enabled: !Rails.env.development?,
+    client_id: ENV.fetch("OMNIAUTH_GOOGLE_CLIENT_ID", nil),
+    client_secret: ENV.fetch("OMNIAUTH_GOOGLE_CLIENT_SECRET", nil)
+  )
+  # Registered by decidim-idcat_mobil, which already reads its credentials from ENV.
+  config.omniauth_providers[:idcat_mobil][:enabled] = !Rails.env.local? && ENV.fetch("IDCAT_MOBIL_CLIENT_ID", nil).present?
 
   config.sms_gateway_service = "ParlemSmsGateway"
 
@@ -86,7 +111,7 @@ Decidim.configure do |config|
 
   if Decidim.module_installed? :verifications
     Decidim::Verifications.configure do |config|
-      config.document_types = Rails.application.secrets.dig(:verifications, :document_types).presence || %w(identification_number passport)
+      config.document_types = %w(identification_number passport)
     end
   end
 end

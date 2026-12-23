@@ -9,7 +9,7 @@ class DecidimController < ApplicationController
   private
 
   def set_raven_context
-    return unless Rails.application.secrets.sentry_enabled?
+    return unless defined?(Raven) && ENV["SENTRY_DSN"].present?
 
     Raven.user_context({ id: try(:current_user).try(:id) }.merge(session))
     Raven.extra_context(params: params.to_unsafe_h, url: request.url)

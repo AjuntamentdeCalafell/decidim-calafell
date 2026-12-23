@@ -16,7 +16,7 @@ env:
 
 jobs:
   test-report:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     services:
       postgres:
         image: postgres:11
@@ -65,6 +65,10 @@ jobs:
           timeout_minutes: 10
           max_attempts: 3
           command: bundle install --jobs 4 --retry 3
+
+      - name: Install libvips
+        shell: "bash"
+        run: sudo apt-get update && sudo apt-get install -y libvips libvips-tools
 
       - name: Check zeitwerk class loading
         run: bundle exec rails zeitwerk:check

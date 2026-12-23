@@ -24,7 +24,7 @@ environment ENV.fetch("RAILS_ENV", "development")
 # processes).
 #
 ram_gb= `free -h|grep Mem|cut -d ":" -f 2|cut -d "G" -f 1`.to_i + 1
-num_workers= Rails.env.development? || Rails.env.test? ? 2 : [Etc.nprocessors, ram_gb].min
+num_workers= Rails.env.local? ? 2 : [Etc.nprocessors, ram_gb].min
 workers ENV.fetch("WEB_CONCURRENCY") { num_workers }
 # workers ENV.fetch("WEB_CONCURRENCY") { 2 }
 

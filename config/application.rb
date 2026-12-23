@@ -15,7 +15,10 @@ Bundler.require(*Rails.groups)
 module DecidimCalafell
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults 6.0
+    config.load_defaults 7.2
+
+    # Keep links to files and sessions created before the upgrade valid.
+    config.active_support.key_generator_hash_digest_class = OpenSSL::Digest::SHA1
 
     # Tried to load unspecified class: Symbol
     # Error in Sidekiq with psych gem

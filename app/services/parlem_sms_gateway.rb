@@ -10,7 +10,11 @@ class ParlemSmsGateway
     @message = to_send[:message]
     @code = to_send[:code]
     @context = context
-    @parlem_config= Rails.application.secrets.sms[:parlem]
+    @parlem_config = {
+      api_token: ENV.fetch("SMS_API_TOKEN", nil),
+      configuration_name: ENV.fetch("SMS_CONFIGURATION_NAME", nil),
+      service_url: ENV.fetch("SMS_SERVICE_URL", nil)
+    }
   end
 
   def deliver_code?

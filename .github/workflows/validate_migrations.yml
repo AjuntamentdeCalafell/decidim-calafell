@@ -16,7 +16,7 @@ env:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     services:
       postgres:
         image: postgres:11
@@ -64,6 +64,10 @@ jobs:
           max_attempts: 3
           retry_on: error
           command: bundle install --jobs 4 --retry 3
+
+      - name: Install libvips
+        shell: "bash"
+        run: sudo apt-get update && sudo apt-get install -y libvips libvips-tools
 
       - name: Run specs
         run: bin/rails cdtb:upgrades:validate_migrations
