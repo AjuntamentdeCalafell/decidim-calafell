@@ -6,7 +6,7 @@ ruby RUBY_VERSION
 DECIDIM_VERSION = { git: "https://github.com/CodiTramuntana/decidim.git", branch: "release/0.31-stable" }.freeze
 
 gem "decidim", DECIDIM_VERSION
-gem "decidim-cdtb", "~> 0.6.0"
+gem "decidim-cdtb", "~> 0.6.5"
 gem "decidim-collaborative_texts", DECIDIM_VERSION
 gem "decidim-decidim_awesome", "~> 0.14.5"
 gem "decidim-demographics", DECIDIM_VERSION
